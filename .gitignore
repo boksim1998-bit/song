@@ -1,0 +1,9 @@
+# 저작권이 있는 가사와 음원은 저장소에 올리지 않습니다
+lyrics.txt
+song.mp3
+*.mp3
+*.m4a
+*.wav
+
+.DS_Store
+Thumbs.db
