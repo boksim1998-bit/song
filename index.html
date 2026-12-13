@@ -2,194 +2,140 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>성탄의 주인공 익히기</title>
-<meta name="claude:search" content="노래 가사를 외우고 멜로디를 따라 부르며 연습하는 도구. 가사를 붙여 넣으면 줄별 따라 읽기, 첫 글자 힌트, 빈칸 채우기, 다음 줄 쓰기, 줄 순서 맞추기로 암기하고, 자기 음원 파일을 올려 구간 반복할 수 있다. 짙은 초록 바탕에 크랜베리색 포인트의 성탄 분위기. 가사 암기장, 노래 연습기, 찬양 연습 앱.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>성탄의 주인공 노래방</title>
+<meta name="description" content="음원과 가사를 넣고 노래방처럼 연습하는 웹 프로그램">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#0c1f18);--ink:light-dark(#1b2a24,#eef3ee);--pine:#0f3d2e;--berry:#c8102e;--gold:light-dark(#9a6b00,#f0c75e);--card:light-dark(#fff,#13291f);--line:light-dark(#e3ddd2,#24443a);--mute:light-dark(#5d6b65,#a9bab2)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#0b2a20;--deep:#071c15;--ink:#f4efe4;--dim:#8fb3a3;--gold:#f5c84c;--berry:#d7193a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Gowun Batang",serif;line-height:1.1;margin:0}
-button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#14432f 0%,var(--bg) 45%,var(--deep) 100%);color:var(--ink);font:16px/1.5 "Gowun Dodum",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff14;cursor:pointer}
 button.on,button.pri{background:var(--berry);border-color:var(--berry);color:#fff}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{background:var(--pine);color:#f4efe4;padding:28px 0 22px;position:relative;overflow:hidden}
-header h1{font-size:clamp(32px,6vw,50px)}
-header p{margin:8px 0 0;color:#cfe0d6;max-width:60ch}
-header svg{position:absolute;right:-10px;top:-6px;width:240px;opacity:.9;pointer-events:none}
-@media(max-width:600px){header svg{width:140px;opacity:.45}}
+.top{display:flex;gap:12px;align-items:center;padding:12px 16px}
+.top img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.top b{font-family:"Gowun Batang",serif;font-size:20px;display:block;line-height:1.2}
+.top span{color:var(--dim);font-size:13px}
+.tabs{display:flex;gap:6px;padding:0 16px 8px}
+.tabs button{flex:1;padding:0 6px;font-size:15px}
 </style>
-<header><div class="wrap">
-<svg viewBox="0 0 240 200" aria-hidden="true"><g fill="#f0c75e"><path d="M170 18l6 16 17 1-13 11 4 17-14-9-14 9 4-17-13-11 17-1z"/></g><g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="3"/><circle cx="90" cy="20" r="2"/><circle cx="120" cy="70" r="2.5"/><circle cx="215" cy="90" r="3"/><circle cx="60" cy="110" r="2"/><circle cx="200" cy="150" r="2"/></g><path d="M176 70l-40 120h80z" fill="#1d6b4f"/><path d="M176 70l-26 78h52z" fill="#2a8a65"/><circle cx="160" cy="150" r="5" fill="#c8102e"/><circle cx="195" cy="168" r="5" fill="#c8102e"/><circle cx="180" cy="120" r="4" fill="#f0c75e"/></svg>
-<h1>성탄의 주인공 익히기</h1>
-<p>가사를 넣고, 다섯 단계로 외우고, 음원을 구간 반복하며 따라 불러 보세요.</p>
-</div></header>
+<div class="top"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true" style="flex:none"><rect width="52" height="52" rx="10" fill="#d7193a"/><path d="M26 9l4.6 10.2 11.1 1.1-8.4 7.4 2.5 10.9L26 33l-9.8 5.6 2.5-10.9-8.4-7.4 11.1-1.1z" fill="#f5c84c"/></svg><div><b>성탄의 주인공</b><span>노래방 연습</span></div></div>
+<div class="tabs"><button data-m="p">준비</button><button data-m="k" class="on">노래방</button><button data-m="s">박자</button><button data-m="l">가사</button></div>
 
 <style>
-nav.modes{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.modes .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
-nav.modes button{flex:none}
+.stage{word-break:keep-all;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px 18px;gap:14px;min-height:300px;position:relative}
+.sec{color:var(--gold);font-size:14px;letter-spacing:.05em;min-height:20px}
+.prev{color:#ffffff55;font-size:19px;min-height:30px}
+.cur{font-family:"Gowun Batang",serif;font-size:clamp(28px,8vw,46px);line-height:1.3;
+ background:linear-gradient(90deg,var(--gold) 0 var(--p,0%),#fff var(--p,0%) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;min-height:60px}
+.next{color:var(--dim);font-size:21px;min-height:32px}
+.next2{color:#8fb3a377;font-size:18px;min-height:28px}
+.intro{font-size:22px;color:var(--dim)}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#ffffff22}
+.dots i.lit{background:var(--berry)}
+.note{font-size:13px;color:var(--dim);background:#00000033;border-radius:10px;padding:8px 12px;max-width:520px}
+.tapbtn{width:min(100%,420px);min-height:120px;font-size:24px;border-radius:20px}
+.list{list-style:none;padding:0 18px;margin:0;width:100%;max-width:640px;text-align:start;overflow-y:auto;max-height:58vh}
+.list li{padding:8px 10px;border-radius:10px;font-size:18px;cursor:pointer}
+.list li.h{color:var(--gold);font-size:13px;cursor:default;padding-bottom:0}
+.list li.now{background:#d7193a33;outline:1px solid var(--berry)}
+.prep{width:100%;max-width:560px;display:grid;gap:12px;text-align:start}
+.prep label{font-size:14px;color:var(--dim)}
+.prep textarea{width:100%;min-height:220px;border-radius:12px;border:1px solid #ffffff33;background:#00000033;color:var(--ink);font:16px/1.7 inherit;padding:12px}
+.prep input[type=file]{font-size:15px;color:var(--dim)}
+.ok{color:#7fe0a8;font-size:14px}
+.list li small{color:var(--dim);font-size:12px;margin-inline-end:8px;font-variant-numeric:tabular-nums}
 </style>
-<nav class="modes"><div class="wrap" id="tabs"></div></nav>
+<main class="stage" id="stage"></main>
 
 <style>
-main{padding:22px 0 40px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.mute{color:var(--mute);font-size:14px}
-.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}
-.prog i{display:block;height:100%;background:var(--berry);width:0;transition:width .3s}
-textarea{width:100%;min-height:300px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);line-height:1.8}
-.lines{list-style:none;margin:16px 0 0;padding:0}
-.lines li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;font-size:20px;line-height:1.7}
-.lines li .n{flex:none;width:2em;color:var(--mute);font-size:14px;padding-top:6px}
-.lines li .t{flex:1}
-.lines li.cur{background:light-dark(#fde8eb,#3a1820);outline:2px solid var(--berry)}
-.lines li.sec{font-size:14px;color:var(--gold);padding:14px 12px 2px}
-.lines li .ok{flex:none;min-height:36px;padding:0 10px;font-size:14px}
-.lines li.done .t{color:var(--mute)}
-.lines li.done .ok{background:var(--pine);color:#fff;border-color:var(--pine)}
-.blank{display:inline-block;min-width:2.4em;border-bottom:2px solid var(--berry);color:transparent;cursor:pointer;user-select:none;margin:0 2px}
-.blank.show{color:var(--berry)}
-.hint{letter-spacing:.04em}
-.hint b{color:var(--ink)}.hint span{color:var(--line)}
-input[type=text]{width:100%;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
-.prompt{font-size:20px;padding:14px;border-left:4px solid var(--gold);background:var(--bg);border-radius:8px;margin:12px 0}
-.diff{font-size:20px;line-height:1.9;margin-top:12px}
-.diff .g{color:#1d8a5a}.diff .r{color:var(--berry);text-decoration:underline wavy}
-.order li{cursor:pointer;border:1px solid var(--line);margin-bottom:6px;background:var(--bg)}
-.order li.picked{opacity:.35;pointer-events:none}
-.score{font-family:"Gowun Batang",serif;font-size:44px;color:var(--berry);line-height:1}
-input[type=range]{accent-color:var(--berry);width:180px}
+.ctl{background:#00000040;padding:10px 14px 12px;display:grid;gap:8px}
+.seek{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.seek input{flex:1;accent-color:var(--gold)}
+.btns{display:flex;gap:6px}
+.btns button{flex:1 1 0;padding:0 4px;white-space:nowrap}
+.btns #play{flex:1.4 1 0}
+.sub{display:flex;gap:6px;align-items:center;justify-content:center;font-size:13px;color:var(--dim);flex-wrap:wrap}
+.sub button{min-height:38px;font-size:14px;padding:0 10px}
 </style>
-<main><div class="wrap">
-<section class="panel" id="view"></section>
-
-<style>
-.player{margin-top:20px}
-.player h2{font-size:24px;margin-bottom:6px}
-audio{width:100%;margin:10px 0}
-.ab{font-variant-numeric:tabular-nums}
-</style>
-<section class="panel player">
-<h2>멜로디 따라 부르기</h2>
-<p class="mute">가지고 있는 음원(MP3 등)을 불러오면 속도를 바꾸고, 어려운 구간만 반복할 수 있어요. 음원이 없다면 <a href="https://www.youtube.com/results?search_query=%EC%84%B1%ED%83%84%EC%9D%98+%EC%A3%BC%EC%9D%B8%EA%B3%B5" target="_blank" rel="noopener">유튜브에서 찾아 듣기</a>.</p>
-<input type="file" id="file" accept="audio/*,video/*">
-<audio id="aud" controls></audio>
-<div class="row">
-<label>속도 <select id="rate"><option>0.6</option><option>0.75</option><option>0.9</option><option selected>1</option><option>1.1</option></select></label>
-<button id="setA">A 지점</button><button id="setB">B 지점</button><button id="clrAB">반복 해제</button>
-<span class="ab mute" id="abLbl">구간 반복 꺼짐</span>
+<div class="ctl">
+<div class="seek"><span id="tc">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="재생 위치"><span id="td">0:00</span></div>
+<div class="btns"><button id="back">−5초</button><button id="play" class="pri">▶ 재생</button><button id="fwd">+5초</button><button id="rate">1×</button></div>
+<div class="sub">싱크 <button id="om">가사 늦게</button><span id="ov">0.0초</span><button id="op">가사 빠르게</button></div>
 </div>
-<h3 style="margin:18px 0 4px;font-size:17px">자동으로 나눈 구간</h3>
-<p class="mute" id="segMsg">음원을 불러오면 조용한 틈을 찾아 구간을 나눠 드려요. 누르면 그 구간만 반복해요.</p>
-<div class="row" id="segs"></div>
-<h3 style="margin:18px 0 4px;font-size:17px">내 책갈피</h3>
-<div class="row"><input type="text" id="bmName" placeholder="예: 후렴 시작" style="max-width:220px"><button id="bmAdd">지금 위치 저장</button></div>
-<div class="row" id="bms" style="margin-top:8px"></div>
-</section>
-</div></main>
+<audio id="aud" preload="auto"></audio>
 
 <script>
 {
-const SAMPLE=`[예시 가사 — 실제 '성탄의 주인공' 가사로 바꿔 넣으세요]
-[1절]
-고요한 밤 작은 마을에
-별 하나가 길을 비추네
-누가 오시려나 기다린 그 밤
-구유 위에 빛이 내렸네
-[후렴]
-오늘 태어나신 이
-이 밤의 참 주인공
-우리 모두 기뻐하며
-노래해 노래해`;
-const KEY='seongtan-lyrics',KD='seongtan-done';
 const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let text=ls.get(KEY,SAMPLE),done=new Set(JSON.parse(ls.get(KD,'[]')));
-let mode='edit',cur=0,timer=null,blankPct=40,writeIdx=0,orderPick=[],orderShuf=[];
-const $=s=>document.querySelector(s),view=$('#view');
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const isSec=l=>/^\s*\[.*\]\s*$/.test(l);
-const all=()=>text.split('\n').map(s=>s.trim()).filter(Boolean);
-const lines=()=>all().filter(l=>!isSec(l));
-const saveDone=()=>ls.set(KD,JSON.stringify([...done]));
-const MODES=[['edit','가사 넣기'],['read','1. 따라 읽기'],['hint','2. 첫 글자 힌트'],['blank','3. 빈칸 채우기'],['write','4. 다음 줄 쓰기'],['order','5. 순서 맞추기']];
-function tabs(){$('#tabs').innerHTML=MODES.map(([k,v])=>`<button data-m="${k}" class="${k===mode?'on':''}">${v}</button>`).join('')}
-function progress(){const n=lines().length,d=lines().filter(l=>done.has(l)).length;return `<div class="row mute"><span>외운 줄 ${d} / ${n}</span></div><div class="prog"><i style="width:${n?d/n*100:0}%"></i></div>`}
-function listHTML(fmt){let i=0;return `<ol class="lines">`+all().map(l=>{if(isSec(l))return `<li class="sec">${esc(l.replace(/[\[\]]/g,''))}</li>`;const k=i++;return `<li data-i="${k}" class="${k===cur&&mode==='read'?'cur':''} ${done.has(l)?'done':''}"><span class="n">${k+1}</span><span class="t">${fmt(l,k)}</span><button class="ok" data-ok="${k}">${done.has(l)?'외움 ✓':'외웠어요'}</button></li>`}).join('')+`</ol>`}
-const R={
-edit(){view.innerHTML=`<h2 style="font-size:28px">가사 넣기</h2><p class="mute">가사를 한 줄씩 붙여 넣으세요. [1절], [후렴]처럼 대괄호로 쓴 줄은 구역 이름이 됩니다. 이 브라우저에 자동 저장돼요.</p><textarea id="ta" aria-label="가사">${esc(text)}</textarea><div class="row" style="margin-top:10px"><button class="pri" data-m="read">연습 시작</button><button id="reset">외운 표시 초기화</button></div>`;
-$('#ta').oninput=e=>{text=e.target.value;ls.set(KEY,text)};$('#reset').onclick=()=>{done.clear();saveDone();R.edit()}},
-read(){view.innerHTML=`<h2 style="font-size:28px">따라 읽기</h2><p class="mute">강조된 줄을 소리 내어 읽고 다음으로 넘어가세요. 자동 넘김을 켜면 노래 박자처럼 흘러갑니다.</p>${progress()}<div class="row"><button id="prev">◀ 이전</button><button class="pri" id="next">다음 ▶</button><button id="auto">${timer?'자동 멈춤':'자동 넘김'}</button><label class="mute">줄당 <input type="range" id="sec" min="2" max="10" value="${ls.get('sec',4)}"> <span id="secv">${ls.get('sec',4)}</span>초</label></div>${listHTML(l=>esc(l))}`;
-const n=lines().length,go=d=>{cur=(cur+d+n)%n;R.read();view.querySelector('li.cur')?.scrollIntoView({block:'center',behavior:'smooth'})};
-$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
-$('#sec').oninput=e=>{ls.set('sec',e.target.value);$('#secv').textContent=e.target.value};
-$('#auto').onclick=()=>{if(timer){clearInterval(timer);timer=null}else timer=setInterval(()=>go(1),ls.get('sec',4)*1000);R.read()}},
-hint(){view.innerHTML=`<h2 style="font-size:28px">첫 글자 힌트</h2><p class="mute">각 낱말의 첫 글자만 보고 전체를 떠올려 보세요. 줄을 누르면 잠깐 정답이 보입니다.</p>${progress()}${listHTML(l=>`<span class="hint" data-full="${esc(l)}">${l.split(/\s+/).map(w=>`<b>${esc([...w][0])}</b><span>${'○'.repeat(Math.max(0,[...w].length-1))}</span>`).join(' ')}</span>`)}`;
-view.querySelectorAll('.hint').forEach(h=>{const o=h.innerHTML;h.parentElement.onclick=()=>{h.textContent=h.dataset.full;setTimeout(()=>h.innerHTML=o,2000)}})},
-blank(){view.innerHTML=`<h2 style="font-size:28px">빈칸 채우기</h2><p class="mute">빈칸에 들어갈 말을 말해 본 뒤 눌러서 확인하세요.</p>${progress()}<div class="row"><label class="mute">가리기 비율 <input type="range" id="pct" min="20" max="100" step="10" value="${blankPct}"> <span>${blankPct}%</span></label><button id="reshuf">새로 섞기</button><button id="showall">모두 보기</button></div>${listHTML(l=>l.split(/\s+/).map(w=>Math.random()*100<blankPct?`<span class="blank" tabindex="0">${esc(w)}</span>`:esc(w)).join(' '))}`;
-$('#pct').onchange=e=>{blankPct=+e.target.value;R.blank()};$('#reshuf').onclick=R.blank;
-$('#showall').onclick=()=>view.querySelectorAll('.blank').forEach(b=>b.classList.add('show'));
-view.querySelectorAll('.blank').forEach(b=>{b.onclick=b.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;b.classList.toggle('show')}})},
-write(){const L=lines();if(!L.length)return view.innerHTML='<p>가사를 먼저 넣어 주세요.</p>';writeIdx%=L.length;
-view.innerHTML=`<h2 style="font-size:28px">다음 줄 쓰기</h2><p class="mute">앞 줄을 보고 이어지는 줄을 기억해서 적어 보세요. 띄어쓰기와 문장부호는 채점에서 빼요.</p>${progress()}<div class="mute">${writeIdx+1} / ${L.length}번째 줄</div><div class="prompt">${writeIdx?esc(L[writeIdx-1]):'(첫 줄입니다)'}</div><input type="text" id="ans" placeholder="다음 줄을 적어 보세요" autocomplete="off"><div class="row" style="margin-top:10px"><button class="pri" id="chk">확인</button><button id="peek">살짝 보기</button><button id="skip">다음 줄 ▶</button></div><div id="res"></div>`;
-const ans=$('#ans');ans.focus();
-const check=()=>{const want=L[writeIdx],norm=s=>[...s.replace(/[\s.,!?~'"…·-]/g,'')],a=norm(ans.value),w=norm(want);let hit=0;const out=w.map((c,i)=>{const ok=a[i]===c;if(ok)hit++;return `<span class="${ok?'g':'r'}">${esc(c)}</span>`}).join('');const p=Math.round(hit/w.length*100);if(p>=90){done.add(want);saveDone()}
-$('#res').innerHTML=`<div class="row" style="margin-top:14px;gap:16px"><span class="score">${p}점</span><span class="mute">${p>=90?'잘했어요! 외운 줄로 표시했어요.':'틀린 글자를 확인하고 다시 해 보세요.'}</span></div><div class="diff">${out}</div>`};
-$('#chk').onclick=check;ans.onkeydown=e=>{if(e.key==='Enter')check()};
-$('#peek').onclick=()=>{$('#res').innerHTML=`<div class="diff mute">${esc(L[writeIdx].slice(0,Math.ceil(L[writeIdx].length/3)))}…</div>`};
-$('#skip').onclick=()=>{writeIdx++;R.write()}},
-order(){const L=lines();if(!orderShuf.length||orderShuf.length!==L.length){orderShuf=L.map((l,i)=>i).sort(()=>Math.random()-.5);orderPick=[]}
-const fin=orderPick.length===L.length,right=orderPick.filter((v,i)=>v===i).length;
-view.innerHTML=`<h2 style="font-size:28px">순서 맞추기</h2><p class="mute">뒤섞인 줄을 노래 순서대로 눌러 보세요.</p><div class="row"><button id="again">다시 섞기</button><button id="undo">한 칸 되돌리기</button></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:12px"><div><div class="mute">섞인 줄</div><ol class="lines order">${orderShuf.map(i=>`<li data-p="${i}" class="${orderPick.includes(i)?'picked':''}"><span class="t">${esc(L[i])}</span></li>`).join('')}</ol></div>
-<div><div class="mute">내가 고른 순서</div><ol class="lines">${orderPick.map((v,i)=>`<li><span class="n">${i+1}</span><span class="t" style="color:${fin?(v===i?'#1d8a5a':'var(--berry)'):'inherit'}">${esc(L[v])}</span></li>`).join('')}</ol>${fin?`<div class="row" style="gap:16px;margin-top:10px"><span class="score">${right}/${L.length}</span><span class="mute">${right===L.length?'완벽해요!':'빨간 줄의 자리를 다시 확인해 보세요.'}</span></div>`:''}</div></div>`;
-view.querySelectorAll('[data-p]').forEach(li=>li.onclick=()=>{orderPick.push(+li.dataset.p);R.order()});
-$('#again').onclick=()=>{orderShuf=[];R.order()};$('#undo').onclick=()=>{orderPick.pop();R.order()}}
-};
-function render(){tabs();if(mode!=='read'&&timer){clearInterval(timer);timer=null}R[mode]()}
-document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;render();return}
-const ok=e.target.closest('[data-ok]');if(ok){e.stopPropagation();const l=lines()[+ok.dataset.ok];done.has(l)?done.delete(l):done.add(l);saveDone();R[mode]()}},true);
-render();
-
-const aud=$('#aud');let A=null,B=null;const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-const lbl=()=>$('#abLbl').textContent=A!=null&&B!=null?`${fmt(A)} ~ ${fmt(B)} 반복 중`:A!=null?`A ${fmt(A)} — B 지점을 정하세요`:'구간 반복 꺼짐';
-let fkey='';
-const bmGet=()=>JSON.parse(ls.get('bm:'+fkey,'[]')),bmSet=a=>ls.set('bm:'+fkey,JSON.stringify(a));
-function bmRender(){$('#bms').innerHTML=fkey?bmGet().map((b,i)=>`<button data-bm="${i}">${esc(b.n)} · ${fmt(b.t)}</button><button data-bmx="${i}" aria-label="삭제" style="padding:0 10px">×</button>`).join('')||'<span class="mute">아직 책갈피가 없어요.</span>':''}
-$('#bmAdd').onclick=()=>{if(!fkey)return;const a=bmGet();a.push({n:$('#bmName').value.trim()||`책갈피 ${a.length+1}`,t:aud.currentTime});a.sort((x,y)=>x.t-y.t);bmSet(a);$('#bmName').value='';bmRender()};
-$('#bms').onclick=e=>{const b=e.target.closest('[data-bm]'),x=e.target.closest('[data-bmx]');if(b){aud.currentTime=bmGet()[+b.dataset.bm].t;aud.play().catch(()=>{})}if(x){const a=bmGet();a.splice(+x.dataset.bmx,1);bmSet(a);bmRender()}};
-let segList=[];
-async function findSegs(f){$('#segMsg').textContent='구간을 찾는 중…';$('#segs').innerHTML='';
-try{const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);const buf=await ctx.decodeAudioData(await f.arrayBuffer());
-const d=buf.getChannelData(0),sr=buf.sampleRate,win=Math.floor(sr*.05),n=Math.floor(d.length/win),db=new Float32Array(n);
-for(let i=0;i<n;i++){let s=0;for(let j=i*win;j<(i+1)*win;j++)s+=d[j]*d[j];db[i]=10*Math.log10(s/win+1e-12)}
-const quiet=-35,minGap=30,segs=[];let st=null,q=0;
-for(let i=0;i<n;i++){if(db[i]<quiet){q++;if(q===minGap&&st!=null){segs.push([st,(i-minGap)*.05]);st=null}}else{if(st==null)st=i*.05;q=0}}
-if(st!=null)segs.push([st,n*.05]);segList=segs.filter(s=>s[1]-s[0]>=8);
-$('#segMsg').textContent=segList.length>1?`${segList.length}개 구간을 찾았어요. 눌러서 그 구간만 반복하세요.`:'뚜렷한 틈이 없어 한 곡으로 보여요. 책갈피로 나눠 보세요.';
-$('#segs').innerHTML=segList.map((s,i)=>`<button data-seg="${i}">구간 ${i+1} · ${fmt(s[0])}–${fmt(s[1])}</button>`).join('')}
-catch(e){$('#segMsg').textContent='이 파일은 구간을 자동으로 나눌 수 없어요. 책갈피를 사용해 주세요.'}}
-$('#segs').onclick=e=>{const b=e.target.closest('[data-seg]');if(!b)return;const s=segList[+b.dataset.seg];A=s[0];B=s[1];aud.currentTime=A;aud.play().catch(()=>{});lbl();
-$('#segs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
-(async()=>{try{if(ls.get(KEY,null)==null){const r=await fetch('lyrics.txt');if(r.ok){text=await r.text();ls.set(KEY,text);render()}}}catch(e){}
-try{const r=await fetch('song.mp3',{method:'HEAD'});if(r.ok){aud.src='song.mp3';fkey='song.mp3';bmRender();$('#segMsg').textContent='같은 폴더의 song.mp3를 불러왔어요.'}}catch(e){}})();
-$('#file').onchange=e=>{const f=e.target.files[0];if(f){aud.src=URL.createObjectURL(f);aud.playbackRate=+$('#rate').value;fkey=f.name+'|'+f.size;A=B=null;lbl();bmRender();findSegs(f)}};
-$('#rate').onchange=e=>aud.playbackRate=+e.target.value;
-$('#setA').onclick=()=>{A=aud.currentTime;B=null;lbl()};$('#setB').onclick=()=>{if(A!=null&&aud.currentTime>A){B=aud.currentTime;aud.currentTime=A;lbl()}};
-$('#clrAB').onclick=()=>{A=B=null;lbl();$('#segs').querySelectorAll('button').forEach(x=>x.classList.remove('on'))};
-aud.onloadedmetadata=()=>aud.playbackRate=+$('#rate').value;
-aud.ontimeupdate=()=>{if(A!=null&&B!=null&&aud.currentTime>=B)aud.currentTime=A};
+const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+const KL='karaoke-lyrics-v1';let RAW=ls.get(KL,''),L=[];
+function parse(){L=[];let sec='';for(const r of RAW.split('\n').map(s=>s.trim()).filter(Boolean)){if(/^\[.*\]$/.test(r))sec=r.slice(1,-1);else L.push({t:r,s:sec})}}
+parse();
+const KT='karaoke-times-v1',KO='karaoke-offset-v1';
+let times=JSON.parse(ls.get(KT,'null')),synced=!!times&&times.length===L.length,offset=+ls.get(KO,0);
+const aud=document.getElementById('aud'),stage=document.getElementById('stage'),$=s=>document.querySelector(s);
+function estimate(){const d=aud.duration||172,a=8,b=d-6,w=L.map(l=>l.t.length+4),W=w.reduce((x,y)=>x+y,0);let c=a;times=w.map(x=>{const s=c;c+=x/W*(b-a);return +s.toFixed(2)})}
+if(!synced)estimate();
+let mode='k',tapIdx=0,tapTimes=[];
+const idxAt=t=>{let i=-1;for(let k=0;k<times.length;k++)if(times[k]<=t)i=k;return i};
+const endOf=i=>Math.min(i+1<times.length?times[i+1]:times[i]+6,times[i]+L[i].t.length*0.42+1.2);
+function karaoke(){if(!L.length||!aud.src){stage.innerHTML=`<div class="cur" style="--p:0%">준비가 필요해요</div><div class="next">'준비' 탭에서 음원과 가사를 넣어 주세요.</div><button class="pri" data-go="p">준비하기</button>`;return}const t=aud.currentTime+offset,i=idxAt(t);
+ if(i<0){const left=times[0]-t;stage.innerHTML=`<div class="sec">${esc(L[0].s)}</div><div class="intro">♪ 전주</div><div class="dots">${[3,2,1].map(n=>`<i class="${left<=n?'lit':''}"></i>`).join('')}</div><div class="next">${esc(L[0].t)}</div><div class="next2">${esc(L[1]?.t||'')}</div>${synced?'':note()}`;return}
+ const p=Math.max(0,Math.min(1,(t-times[i])/(endOf(i)-times[i])));
+ stage.innerHTML=`<div class="sec">${esc(L[i].s)}</div><div class="prev">${esc(L[i-1]?.t||'')}</div><div class="cur" style="--p:${(p*100).toFixed(1)}%">${esc(L[i].t)}</div><div class="next">${esc(L[i+1]?.t||'')}</div><div class="next2">${esc(L[i+2]?.t||'')}</div>${synced?'':note()}`}
+const note=()=>`<div class="note">지금은 가사 위치를 대략 맞춰 둔 상태예요. '박자 맞추기'를 한 번 하면 노래와 정확히 맞아요.</div>`;
+function sync(){if(tapIdx>=L.length){stage.innerHTML=`<div class="cur" style="--p:100%">완료!</div><div class="next">이제 노래방 탭에서 불러 보세요.</div><button class="pri" data-go="k">노래방으로</button><button id="redo">다시 맞추기</button>`;$('#redo').onclick=startSync;return}
+ stage.innerHTML=`<div class="note">노래를 들으며, 각 줄을 부르기 시작하는 순간 큰 버튼을 누르세요. (${tapIdx}/${L.length})</div><div class="sec">${esc(L[tapIdx].s)}</div><div class="cur" style="--p:0%">${esc(L[tapIdx].t)}</div><div class="next">${esc(L[tapIdx+1]?.t||'')}</div>
+ <button class="pri tapbtn" id="tap">${aud.paused&&tapIdx===0?'▶ 시작하고 첫 줄 기다리기':'이 줄 시작!'}</button><button id="undo">한 줄 되돌리기</button>`;
+ $('#tap').onclick=()=>{if(aud.paused&&tapIdx===0){aud.currentTime=0;aud.play().catch(()=>{});sync();return}
+  tapTimes[tapIdx]=+aud.currentTime.toFixed(2);tapIdx++;
+  if(tapIdx>=L.length){times=tapTimes.slice();synced=true;ls.set(KT,JSON.stringify(times));offset=0;ls.set(KO,0);$('#ov').textContent='0.0초'}sync()};
+ $('#undo').onclick=()=>{if(tapIdx>0){tapIdx--;aud.currentTime=Math.max(0,(tapTimes[tapIdx]||0)-3)}sync()}}
+function startSync(){if(!L.length||!aud.src)return go('p');tapIdx=0;tapTimes=[];aud.pause();sync()}
+function list(){let s='',h='';L.forEach((l,i)=>{if(l.s!==h){h=l.s;s+=`<li class="h">${esc(h)}</li>`}s+=`<li data-i="${i}"><small>${fmt(times[i])}</small>${esc(l.t)}</li>`});
+ stage.innerHTML=`<ol class="list">${s}</ol>`;stage.querySelectorAll('[data-i]').forEach(li=>li.onclick=()=>{aud.currentTime=Math.max(0,times[+li.dataset.i]-offset-1);aud.play().catch(()=>{});go('k')})}
+function hl(){const i=idxAt(aud.currentTime+offset);stage.querySelectorAll('[data-i]').forEach(li=>li.classList.toggle('now',+li.dataset.i===i))}
+function prep(){stage.innerHTML=`<div class="prep">
+<label>1. 음원 파일 (MP3 등)</label><input type="file" id="fa" accept="audio/*"><div class="ok" id="fam">${aud.src?'음원이 준비돼 있어요. 다음에 열 때도 자동으로 불러와요.':''}</div>
+<label>2. 가사: 파일(lyrics.txt)을 고르거나 아래에 붙여 넣으세요. [후렴]처럼 대괄호 줄은 구역 이름이 돼요.</label><input type="file" id="fl" accept=".txt,text/plain">
+<textarea id="ta" aria-label="가사">${esc(RAW)}</textarea>
+<button class="pri" id="save">저장하고 노래방 시작</button><div class="ok" id="sm"></div></div>`;
+$('#fa').onchange=async e=>{const f=e.target.files[0];if(!f)return;setAudio(f);await idbPut(f);$('#fam').textContent='음원을 불러왔어요: '+f.name};
+$('#fl').onchange=async e=>{const f=e.target.files[0];if(f)$('#ta').value=await f.text()};
+$('#save').onclick=()=>{const v=$('#ta').value.trim();if(!v){$('#sm').textContent='가사를 넣어 주세요.';return}
+ if(v!==RAW){RAW=v;ls.set(KL,RAW);parse();synced=false;times=null;ls.set(KT,'null');estimate()}go(aud.src?'k':'p');if(!aud.src)$('#sm').textContent='음원 파일도 골라 주세요.'}}
+let url='';function setAudio(blob){if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);aud.src=url}
+function idb(){return new Promise((ok,no)=>{const r=indexedDB.open('karaoke',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function idbPut(b){try{const db=await idb();db.transaction('f','readwrite').objectStore('f').put(b,'audio')}catch(e){}}
+async function idbGet(){try{const db=await idb();return await new Promise(ok=>{const q=db.transaction('f').objectStore('f').get('audio');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+function go(m){mode=m;if(m==='p'){document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));return prep()}document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));if(m==='s')startSync();else if(m==='l')list();else karaoke()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m],[data-go]');if(b)go(b.dataset.m||b.dataset.go)});
+function loop(){if(mode==='k')karaoke();else if(mode==='l')hl();requestAnimationFrame(loop)}
+const seek=$('#seek');
+const meta=()=>{$('#td').textContent=fmt(aud.duration);if(!synced){estimate();if(mode==='l')list()}};aud.addEventListener('loadedmetadata',meta);if(aud.readyState>=1)meta();
+aud.addEventListener('timeupdate',()=>{$('#tc').textContent=fmt(aud.currentTime);if(aud.duration&&!seek.matches(':active'))seek.value=aud.currentTime/aud.duration*1000});
+seek.oninput=()=>{if(aud.duration)aud.currentTime=seek.value/1000*aud.duration};
+const pb=()=>$('#play').textContent=aud.paused?'▶ 재생':'❚❚ 멈춤';aud.onplay=pb;aud.onpause=pb;
+$('#play').onclick=()=>aud.paused?aud.play().catch(()=>{}):aud.pause();
+$('#back').onclick=()=>aud.currentTime=Math.max(0,aud.currentTime-5);$('#fwd').onclick=()=>aud.currentTime+=5;
+const R=[1,0.9,0.75,0.6];let ri=0;$('#rate').onclick=()=>{ri=(ri+1)%R.length;aud.playbackRate=R[ri];$('#rate').textContent=R[ri]+'×'};
+const so=d=>{offset=+(offset+d).toFixed(1);ls.set(KO,offset);$('#ov').textContent=(offset>0?'+':'')+offset.toFixed(1)+'초'};
+$('#om').onclick=()=>so(-0.3);$('#op').onclick=()=>so(0.3);so(0);
+(async()=>{
+ if(!RAW){try{const r=await fetch('lyrics.txt');if(r.ok){RAW=(await r.text()).trim();ls.set(KL,RAW);parse();estimate()}}catch(e){}}
+ const b=await idbGet();if(b)setAudio(b);else{try{const r=await fetch('song.mp3',{method:'HEAD'});if(r.ok)aud.src='song.mp3'}catch(e){}}
+ go(L.length&&aud.src?'k':'p');requestAnimationFrame(loop)})();
 }
 </script>
 </body>
