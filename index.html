@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>성탄의 주인공 노래방</title>
+<title>성탄의 주인공 노래방 (-1키)</title>
 <meta name="description" content="음원과 가사를 넣고 노래방처럼 연습하는 웹 프로그램">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@ body>*:not(.snow){position:relative;z-index:1}
 .tabs{display:flex;gap:6px;padding:0 14px 8px}
 .tabs button{flex:1;padding:0 6px;font-size:16px}
 </style>
-<div class="top"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="18" fill="#ff5c9a"/><path d="M27 6l2 4.6 5 .5-3.8 3.3 1.1 4.9L27 16.8l-4.3 2.5 1.1-4.9L20 11.1l5-.5z" fill="#ffe27a"/><path d="M14 46V31l13-9 13 9v15z" fill="#fff"/><path d="M27 22l-15 10.5M27 22l15 10.5" stroke="#ffd3e4" stroke-width="3" stroke-linecap="round"/><rect x="23" y="35" width="8" height="11" rx="4" fill="#b79cf0"/><circle cx="27" cy="29" r="2.6" fill="#ffbf2f"/></svg><div><b>성탄의 주인공</b><span>노래방 연습</span></div></div>
+<div class="top"><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="18" fill="#ff5c9a"/><path d="M27 6l2 4.6 5 .5-3.8 3.3 1.1 4.9L27 16.8l-4.3 2.5 1.1-4.9L20 11.1l5-.5z" fill="#ffe27a"/><path d="M14 46V31l13-9 13 9v15z" fill="#fff"/><path d="M27 22l-15 10.5M27 22l15 10.5" stroke="#ffd3e4" stroke-width="3" stroke-linecap="round"/><rect x="23" y="35" width="8" height="11" rx="4" fill="#b79cf0"/><circle cx="27" cy="29" r="2.6" fill="#ffbf2f"/></svg><div><b>성탄의 주인공</b><span>한 키 내린 노래방 (-1키)</span></div></div>
 <div class="tabs"><button data-m="p">준비</button><button data-m="k" class="on">노래방</button><button data-m="s">박자</button><button data-m="l">가사</button></div>
 
 <style>
@@ -93,7 +93,45 @@ body>*:not(.snow){position:relative;z-index:1}
 const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-const KL='karaoke-lyrics-v1';let RAW=ls.get(KL,''),L=[];
+const DEF=`[도입]
+캄캄한 밤하늘 빛나는 별빛처럼
+이 땅을 밝히는 수많은 성탄 장식
+하지만 성탄의 참 의미는 희미해지고
+화려한 파티와 선물을 기다리네
+[후렴 1]
+성탄의 주인공은 바로 아기 예수님
+온 세상을 구원하러 오신 메시아
+오래전 약속대로 베들레헴 마구간에
+우리를 위해 예수님 오셨다
+[브리지]
+사랑으로 우리의 모든 죄를
+대속하신 사랑의 왕
+참사람이 되셔서
+낮고 낮은 이 땅에
+오신 겸손의 왕
+[후렴 2]
+캄캄한 밤하늘 빛나는 별빛처럼
+지금도 내 맘을 밝히는 영원한 별
+성탄의 주인공은
+성탄의 주인공은
+바로 바로 아기 예수님
+[브리지 반복]
+사랑으로 우리의 모든 죄를
+대속하신 사랑의 왕
+참사람이 되셔서
+낮고 낮은 이 땅에
+오신 겸손의 왕
+[후렴 2 반복]
+캄캄한 밤하늘 빛나는 별빛처럼
+지금도 내 맘을 밝히는 영원한 별
+성탄의 주인공은
+성탄의 주인공은
+바로 바로 아기 예수님
+[마무리]
+성탄의 주인공은
+성탄의 주인공은
+바로 바로 아기 예수님`;
+const KL='karaoke-lyrics-v1';let RAW=ls.get(KL,'')||DEF,L=[];
 function parse(){L=[];let sec='';for(const r of RAW.split('\n').map(s=>s.trim()).filter(Boolean)){if(/^\[.*\]$/.test(r))sec=r.slice(1,-1);else L.push({t:r,s:sec})}}
 parse();
 const KT='karaoke-times-v1',KO='karaoke-offset-v1';
@@ -121,8 +159,8 @@ function list(){let s='',h='';L.forEach((l,i)=>{if(l.s!==h){h=l.s;s+=`<li class=
  stage.innerHTML=`<ol class="list">${s}</ol>`;stage.querySelectorAll('[data-i]').forEach(li=>li.onclick=()=>{aud.currentTime=Math.max(0,times[+li.dataset.i]-offset-1);aud.play().catch(()=>{});go('k')})}
 function hl(){const i=idxAt(aud.currentTime+offset);stage.querySelectorAll('[data-i]').forEach(li=>li.classList.toggle('now',+li.dataset.i===i))}
 function prep(){stage.innerHTML=`<div class="prep">
-<label>1. 음원 파일 (MP3 등)</label><input type="file" id="fa" accept="audio/*"><div class="ok" id="fam">${aud.src?'음원이 준비돼 있어요. 다음에 열 때도 자동으로 불러와요.':''}</div>
-<label>2. 가사: 파일(lyrics.txt)을 고르거나 아래에 붙여 넣으세요. [후렴]처럼 대괄호 줄은 구역 이름이 돼요.</label><input type="file" id="fl" accept=".txt,text/plain">
+<label>1. 음원 파일: '성탄의 주인공 -1키.mp3'를 골라 주세요</label><input type="file" id="fa" accept="audio/*"><div class="ok" id="fam">${aud.src?'음원이 준비돼 있어요. 다음에 열 때도 자동으로 불러와요.':''}</div>
+<label>2. 가사는 미리 들어 있어요. 고칠 곳이 있으면 고쳐 주세요.</label><input type="file" id="fl" accept=".txt,text/plain">
 <textarea id="ta" aria-label="가사">${esc(RAW)}</textarea>
 <button class="pri" id="save">저장하고 노래방 시작</button><div class="ok" id="sm"></div></div>`;
 $('#fa').onchange=async e=>{const f=e.target.files[0];if(!f)return;setAudio(f);await idbPut(f);$('#fam').textContent='음원을 불러왔어요: '+f.name};
